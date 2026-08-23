@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fake Job Detector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="background:#eef2ff; font-family: Arial; padding:20px;">
+
+<h2 style="text-align:center; color:#1a237e;">Fake Job Detector 🛡️</h2>
+
+<div style="background:white; padding:20px; border-radius:10px; max-width:500px; margin:auto;">
+<textarea id="jobInput" style="width:95%; height:100px; padding:10px;" placeholder="Yaha job ka text likho... Example: Work from home 50000 salary pay 500 fee"></textarea>
+<br><br>
+<button onclick="myCheck()" style="width:100%; padding:12px; background:#1a237e; color:white; border:none; border-radius:8px; font-size:16px;">CHECK KARO</button>
+
+<div id="output" style="margin-top:15px; padding:15px; display:none; border-radius:8px;"></div>
+
+<p style="font-size:13px; margin-top:20px;">
+<b>Demo:</b><br>
+Fake ke liye likho: <i>pay 500 fee whatsapp</i><br>
+Real ke liye likho: <i>Infosys hiring B.Tech</i>
+</p>
+</div>
+
+<script>
+function myCheck() {
+  var text = document.getElementById("jobInput").value;
+  var low = text.toLowerCase();
+  var score = 0;
+  var reason = "";
+
+  if (low.includes("fee") || low.includes("pay")) {
+    score = score + 60;
+    reason = reason + "Paise maang raha hai<br>";
+  }
+  if (low.includes("whatsapp") || low.includes("gmail")) {
+    score = score + 20;
+    reason = reason + "Whatsapp/Gmail pe job<br>";
+  }
+  if (low.includes("50000") || low.includes("60000")) {
+    if (low.includes("10th") || low.includes("12th")) {
+      score = score + 20;
+      reason = reason + "10th pe 50k salary jhooth<br>";
+    }
+  }
+
+  var out = document.getElementById("output");
+  out.style.display = "block";
+
+  if (score >= 50) {
+    out.style.background = "#ffcccc";
+    out.innerHTML = "<b>FAKE JOB HAI ❌ Risk " + score + "</b><br><br>" + reason;
+  } else {
+    out.style.background = "#c8e6c9";
+    out.innerHTML = "<b>REAL JOB HAI ✅ Safe</b><br><br>Ye safe lag raha hai";
+  }
+}
+</script>
+
+</body>
+</html>
